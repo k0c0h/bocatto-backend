@@ -1,4 +1,4 @@
-const API_PUBLIC = "http://localhost:3000/api/v1/public";
+const API_PUBLIC = "https://bocatto-2gaz.onrender.com/api/v1/public";
 
 // DOM refs
 const mesaInfo = document.getElementById("mesaInfo");
@@ -50,8 +50,8 @@ function toastEstado(mensaje, tipo = "info") {
     const colores = {
         success: "linear-gradient(135deg, #1a8c3e, #15702e)",
         warning: "linear-gradient(135deg, #d97706, #b45309)",
-        info:    "linear-gradient(135deg, #1a73e8, #0d47a1)",
-        danger:  "linear-gradient(135deg, #dc2626, #991b1b)"
+        info: "linear-gradient(135deg, #1a73e8, #0d47a1)",
+        danger: "linear-gradient(135deg, #dc2626, #991b1b)"
     };
 
     Toastify({
@@ -76,10 +76,10 @@ function setEstadoBadge(estado) {
 
     const clases = {
         PENDIENTE: "text-bg-secondary",
-        COCINA:    "text-bg-warning",
-        LISTO:     "text-bg-info",
+        COCINA: "text-bg-warning",
+        LISTO: "text-bg-info",
         ENTREGADO: "text-bg-success",
-        PAGADO:    "text-bg-dark"
+        PAGADO: "text-bg-dark"
     };
 
     estadoBadge.classList.add(clases[estado] || "text-bg-dark");
@@ -289,17 +289,17 @@ async function consultarSeguimiento() {
     // Detectar cambio de estado para notificar con Toastify
     if (ultimoEstado !== null && ultimoEstado !== pedido.estado) {
         const mensajesEstado = {
-            COCINA:    "🍳 ¡Tu pedido ya está en cocina!",
-            LISTO:     "✅ ¡Tu pedido está listo! Pronto lo recibirás.",
+            COCINA: "🍳 ¡Tu pedido ya está en cocina!",
+            LISTO: "✅ ¡Tu pedido está listo! Pronto lo recibirás.",
             ENTREGADO: "🎉 ¡Tu pedido fue entregado! Buen provecho.",
-            PAGADO:    "💳 Pedido pagado. ¡Gracias por tu visita!"
+            PAGADO: "💳 Pedido pagado. ¡Gracias por tu visita!"
         };
 
         const tiposEstado = {
-            COCINA:    "warning",
-            LISTO:     "success",
+            COCINA: "warning",
+            LISTO: "success",
             ENTREGADO: "success",
-            PAGADO:    "info"
+            PAGADO: "info"
         };
 
         const msg = mensajesEstado[pedido.estado];
@@ -368,8 +368,8 @@ carritoItems.addEventListener("click", e => {
 
     const index = Number(button.dataset.index);
 
-    if (button.dataset.action === "mas")    cambiarCantidad(index, 1);
-    if (button.dataset.action === "menos")  cambiarCantidad(index, -1);
+    if (button.dataset.action === "mas") cambiarCantidad(index, 1);
+    if (button.dataset.action === "menos") cambiarCantidad(index, -1);
     if (button.dataset.action === "quitar") { items.splice(index, 1); renderCarrito(); }
 });
 
