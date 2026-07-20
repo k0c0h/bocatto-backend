@@ -1,4 +1,7 @@
 import PromocionRepository from "../repositories/PromocionRepository.js";
+import PromocionPrototype from "../patterns/prototype/PromocionPrototype.js";
+import ApiError from "../utils/ApiError.js";
+import PromocionValidator from "../validators/PromocionValidator.js";
 
 class PromocionService {
 
@@ -16,6 +19,21 @@ class PromocionService {
 
     async crearPromocion(datos) {
         return await PromocionRepository.crear(datos);
+    }
+
+    async clonarPromocion(id, cambios = {}) {
+
+        const promocionOriginal = await PromocionRepository.obtenerPorId(id);
+
+        if (!promocionOriginal) {
+            throw new ApiError("Promoci\u00f3n no encontrada.", 404);
+        }
+
+        const promocionClonada = new PromocionPrototype(promocionOriginal).clone(cambios);
+
+        PromocionValidator.validar(promocionClonada);
+
+        return await PromocionRepository.crear(promocionClonada);
     }
 
     async actualizarPromocion(id, datos) {

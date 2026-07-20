@@ -146,13 +146,14 @@ Prototype (base)
 
 PrototypeRegistry       ← Registro central
     .registrar(nombre, objeto)  ← Registra un prototipo
-    .obtener(nombre)            ← Devuelve una copia clonada (sin modificar el original)
+    .obtener(nombre, cambios)   ← Devuelve una copia clonada (sin modificar el original)
 ```
 
 **Beneficios aplicados:**
 - ✅ Creación de combos sin instanciar desde cero
 - ✅ El administrador configura una vez; el sistema clona en runtime
 - ✅ Reduce jerarquías de fábricas y subclases
+- ✅ Desde la interfaz, el administrador selecciona **Clonar**, ajusta la copia y la guarda como una entidad nueva
 
 ---
 
@@ -162,11 +163,14 @@ PrototypeRegistry       ← Registro central
 |--------|------|---------------|-------------|
 | `POST` | `/api/v1/auth/login` | Público | Iniciar sesión |
 | `GET` | `/api/v1/menu` | Autenticado | Listar productos del menú |
+| `GET` | `/api/v1/menu/:id` | Autenticado | Obtener un producto del menú |
+| `POST` | `/api/v1/menu/:id/clonar` | ADMIN | Clonar un producto; el cuerpo puede sobrescribir los campos de la copia |
 | `POST` | `/api/v1/pedidos` | MESERO, OPERADOR | Crear pedido |
 | `GET` | `/api/v1/pedidos` | ADMIN, MESERO, OPERADOR | Listar pedidos |
 | `PUT` | `/api/v1/pedidos/:id/estado` | COCINA, CAJA | Cambiar estado |
 | `GET` | `/api/v1/promociones` | ADMIN | Listar promociones |
 | `POST` | `/api/v1/promociones` | ADMIN | Crear promoción |
+| `POST` | `/api/v1/promociones/:id/clonar` | ADMIN | Clonar una promoción; el cuerpo puede sobrescribir los campos de la copia |
 | `PUT` | `/api/v1/promociones/:id` | ADMIN | Editar promoción |
 | `DELETE` | `/api/v1/promociones/:id` | ADMIN | Eliminar promoción |
 | `GET` | `/api/v1/public/mesas/:id/menu` | Público (QR) | Ver menú de una mesa |
