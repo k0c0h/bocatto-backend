@@ -1,0 +1,461 @@
+@startuml Bocatto_Diagrama_Clases
+!theme plain
+
+title Bocatto Valley - Diagrama de Clases Actualizado
+left to right direction
+
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+skinparam package {
+  BackgroundColor<<controllers>> #D6EAF8
+  BorderColor<<controllers>> #2980B9
+  BackgroundColor<<services>> #D5F5E3
+  BorderColor<<services>> #27AE60
+  BackgroundColor<<patterns>> #FFF2CC
+  BorderColor<<patterns>> #D68910
+  BackgroundColor<<repositories>> #FCE4D6
+  BorderColor<<repositories>> #C55A11
+  BackgroundColor<<models>> #EAEDED
+  BorderColor<<models>> #566573
+  BackgroundColor<<frontend>> #E8DAEF
+  BorderColor<<frontend>> #8E44AD
+}
+
+package "Controladores API" <<controllers>> {
+  class AuthController {
+    + login(req, res, next)
+    + logout(req, res)
+  }
+  class UsuarioController {
+    + listar(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + actualizar(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class ClienteController {
+    + listar(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + actualizar(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class MesaController {
+    + listar(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + actualizar(req, res, next)
+    + cambiarEstado(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class MenuController {
+    + listar(req, res, next)
+    + disponibles(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + clonar(req, res, next)
+    + actualizar(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class PromocionController {
+    + listar(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + clonar(req, res, next)
+    + actualizar(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class PedidoController {
+    + listar(req, res, next)
+    + buscarPorMesa(req, res, next)
+    + obtener(req, res, next)
+    + crear(req, res, next)
+    + cambiarEstado(req, res, next)
+    + pagar(req, res, next)
+    + eliminar(req, res, next)
+  }
+  class PublicPedidoController {
+    + obtenerMenuPorMesa(req, res, next)
+    + crearPedidoQR(req, res, next)
+    + seguirPedido(req, res, next)
+  }
+  class DashboardController {
+    + resumen(req, res, next)
+  }
+  class ReporteController {
+    + listar(req, res, next)
+  }
+}
+
+package "Servicios de Negocio" <<services>> {
+  class AuthService {
+    + login(username, password)
+  }
+  class UsuarioService {
+    + listarUsuarios()
+    + obtenerUsuario(id)
+    + crearUsuario(datos)
+    + actualizarUsuario(id, datos)
+    + eliminarUsuario(id)
+  }
+  class ClienteService {
+    + listarClientes()
+    + obtenerCliente(id)
+    + crearCliente(datos)
+    + actualizarCliente(id, datos)
+    + eliminarCliente(id)
+  }
+  class MesaService {
+    + listarMesas()
+    + obtenerMesa(numero)
+    + obtenerMesaPorId(id)
+    + cambiarEstado(id, estado)
+    + crearMesa(datos)
+    + actualizarMesa(id, datos)
+    + eliminarMesa(id)
+  }
+  class MenuService {
+    + listarMenu()
+    + listarDisponibles()
+    + obtenerProducto(id)
+    + crearProducto(datos)
+    + clonarProducto(id, cambios)
+    + actualizarProducto(id, datos)
+    + eliminarProducto(id)
+  }
+  class PromocionService {
+    + listarPromociones()
+    + obtenerPromocion(id)
+    + listarActivas()
+    + crearPromocion(datos)
+    + clonarPromocion(id, cambios)
+    + actualizarPromocion(id, datos)
+    + eliminarPromocion(id)
+  }
+  class PedidoService {
+    + generarCodigoSeguimiento()
+    + listarPedidos()
+    + buscarPorMesa(idMesa)
+    + obtenerPedido(id)
+    + crearPedido(datos)
+    + crearPedidoQR(mesaId, datos)
+    + obtenerSeguimientoPorCodigo(codigo)
+    + cambiarEstado(id, estado, datosExtra)
+    + pagarPedido(id, metodoPago)
+    + eliminarPedido(id)
+  }
+  class DashboardService {
+    + resumen()
+    + obtenerGrafico(pedidos)
+    + productosMasVendidos(pedidos)
+  }
+  class ReporteService {
+    + obtenerVentas(inicio, fin)
+  }
+}
+
+package "Patrones de Diseño" <<patterns>> {
+  class DirectorPedido <<Builder Director>> {
+    - builder: PedidoBuilder
+    + construirPedido(datos)
+  }
+  class PedidoBuilder <<Builder>> {
+    - pedido: Object
+    + reset()
+    + setCanal(canal)
+    + setMesa(mesa)
+    + setCliente(cliente)
+    + setClienteNombre(clienteNombre)
+    + setMesero(mesero)
+    + setDatosEntrega(telefonoEntrega, direccionEntrega)
+    + setObservaciones(observaciones)
+    + agregarProducto(producto, cantidad, observacion)
+    + aplicarPromocion(promocion)
+    + calcularTotal()
+    + validar()
+    + build()
+  }
+  abstract class Prototype <<Prototype>> {
+    + clone(cambios)
+    + prepararDatos(origen): Object
+    + aplicarCambios(datos, cambios): Object
+  }
+  class MenuPrototype <<Prototype>> {
+    - menu: Menu | Object
+    + MenuPrototype(menu)
+    + clone(cambios): Object
+  }
+  class PromocionPrototype <<Prototype>> {
+    - promocion: Promocion | Object
+    + PromocionPrototype(promocion)
+    + clone(cambios): Object
+  }
+  class PrototypeRegistry <<Prototype Registry>> {
+    - prototypes: Map<String, Prototype>
+    + registrar(nombre, objeto): PrototypeRegistry
+    + obtener(nombre, cambios): Object
+    + eliminar(nombre): Boolean
+  }
+}
+
+package "Repositorios" <<repositories>> {
+  class UsuarioRepository {
+    + obtenerTodos()
+    + obtenerPorId(id)
+    + obtenerPorUsername(username)
+    + crear(usuario)
+    + actualizar(id, datos)
+    + eliminar(id)
+    + actualizarIntentos(id, intentos)
+    + bloquearUsuario(id)
+    + desbloquearUsuario(id)
+  }
+  class ClienteRepository {
+    + obtenerTodos()
+    + obtenerPorId(id)
+    + crear(cliente)
+    + actualizar(id, datos)
+    + eliminar(id)
+  }
+  class MesaRepository {
+    + obtenerTodas()
+    + obtenerPorId(id)
+    + obtenerPorNumero(numero)
+    + crear(mesa)
+    + actualizar(id, datos)
+    + actualizarEstado(id, estado)
+    + eliminar(id)
+  }
+  class MenuRepository {
+    + obtenerTodos()
+    + obtenerDisponibles()
+    + obtenerPorId(id)
+    + crear(producto)
+    + actualizar(id, datos)
+    + eliminar(id)
+  }
+  class PromocionRepository {
+    + obtenerTodas()
+    + obtenerActivas()
+    + obtenerPorId(id)
+    + crear(promocion)
+    + actualizar(id, datos)
+    + eliminar(id)
+  }
+  class PedidoRepository {
+    - basePopulate(query)
+    + obtenerTodos()
+    + obtenerPorId(id)
+    + obtenerPorMesaActiva(idMesa)
+    + obtenerPorCodigoSeguimiento(codigoSeguimiento)
+    + crear(pedido)
+    + actualizar(id, datos)
+    + eliminar(id)
+  }
+}
+
+package "Modelos Mongoose" <<models>> {
+  class Usuario <<Model>> {
+    + nombre: String
+    + apellido: String
+    + username: String
+    + password: String
+    + rol: ADMIN|MESERO|OPERADOR|COCINA|CAJA
+    + intentosFallidos: Number
+    + bloqueado: Boolean
+    + bloqueadoHasta: Date
+  }
+  class Cliente <<Model>> {
+    + nombre: String
+    + telefono: String
+    + correo: String
+  }
+  class Mesa <<Model>> {
+    + numero: Number
+    + capacidad: Number
+    + estado: LIBRE|OCUPADA|RESERVADA
+  }
+  class Menu <<Model>> {
+    + nombre: String
+    + descripcion: String
+    + categoria: String
+    + precio: Number
+    + imagen: String
+    + disponible: Boolean
+  }
+  class Promocion <<Model>> {
+    + nombre: String
+    + descripcion: String
+    + descuento: Number
+    + activa: Boolean
+  }
+  class Pedido <<Model>> {
+    + canal: MESA|TELEFONO|QR
+    + mesa: ObjectId
+    + cliente: ObjectId
+    + clienteNombre: String
+    + mesero: ObjectId
+    + metodoPago: EFECTIVO|TARJETA|TRANSFERENCIA
+    + observaciones: String
+    + items: ItemPedido[]
+    + total: Number
+    + telefonoEntrega: String
+    + direccionEntrega: String
+    + codigoSeguimiento: String
+    + estado: PENDIENTE|COCINA|LISTO|ENTREGADO|PAGADO
+  }
+  class ItemPedido <<Subdocumento>> {
+    + producto: ObjectId
+    + nombre: String
+    + cantidad: Number
+    + precio: Number
+    + subtotal: Number
+    + observacion: String
+  }
+}
+
+package "Frontend - flujo de clonación" <<frontend>> {
+  class FrontendMenuController as MenuControllerUI {
+    - productos: Menu[]
+    - productoOrigenClon: String | null
+    + init()
+    + registrarEventos()
+    + listar()
+    + buscar(texto)
+    + guardar()
+    + eventosCards(evento)
+  }
+  class FrontendPromocionController as PromocionControllerUI {
+    - promociones: Promocion[]
+    - promocionOrigenClon: String | null
+    - _abortController: AbortController | null
+    + init()
+    + registrarEventos(signal)
+    + listar()
+    + guardar()
+    + eventosCards(evento)
+  }
+  class MenuView {
+    - modalId: String
+    - formId: String
+    + obtenerFormulario(): Object
+    + limpiarFormulario()
+    + llenarFormulario(producto)
+    + llenarFormularioComoCopia(producto)
+    + abrirModal()
+    + cerrarModal()
+    + renderCards(productos)
+  }
+  class PromocionView {
+    - modalId: String
+    + obtenerFormulario(): Object
+    + limpiarFormulario()
+    + llenarFormulario(promocion)
+    + llenarFormularioComoCopia(promocion)
+    + abrirModal()
+    + cerrarModal()
+    + renderCards(promociones)
+  }
+  class FrontendMenuService as MenuServiceUI {
+    + listar()
+    + obtener(id)
+    + crear(producto)
+    + clonar(id, producto)
+    + actualizar(id, producto)
+    + eliminar(id)
+  }
+  class FrontendPromocionesService as PromocionesServiceUI {
+    + listar()
+    + obtener(id)
+    + crear(datos)
+    + clonar(id, datos)
+    + actualizar(id, datos)
+    + eliminar(id)
+  }
+}
+
+' Controladores y servicios
+AuthController --> AuthService
+UsuarioController --> UsuarioService
+ClienteController --> ClienteService
+MesaController --> MesaService
+MenuController --> MenuService
+PromocionController --> PromocionService
+PedidoController --> PedidoService
+PublicPedidoController --> PedidoService
+DashboardController --> DashboardService
+ReporteController --> ReporteService
+
+' Servicios, repositorios y patrones
+AuthService --> UsuarioRepository
+UsuarioService --> UsuarioRepository
+ClienteService --> ClienteRepository
+MesaService --> MesaRepository
+MenuService --> MenuRepository
+PromocionService --> PromocionRepository
+PedidoService --> PedidoRepository
+PedidoService --> MenuRepository
+PedidoService --> PromocionRepository
+PedidoService --> MesaRepository
+PedidoService --> DirectorPedido
+DashboardService --> PedidoRepository
+ReporteService --> PedidoRepository
+MenuService ..> MenuPrototype : clona
+PromocionService ..> PromocionPrototype : clona
+
+' Builder y Prototype
+DirectorPedido *-- PedidoBuilder
+PedidoBuilder ..> Pedido : crea
+MenuPrototype --|> Prototype
+PromocionPrototype --|> Prototype
+PrototypeRegistry o-- Prototype : registra / obtiene
+
+' Repositorios y modelos
+UsuarioRepository --> Usuario
+ClienteRepository --> Cliente
+MesaRepository --> Mesa
+MenuRepository --> Menu
+PromocionRepository --> Promocion
+PedidoRepository --> Pedido
+
+' Relaciones entre modelos
+Pedido "1" *-- "1..*" ItemPedido : contiene
+Pedido "0..*" --> "0..1" Mesa : asignado a
+Pedido "0..*" --> "0..1" Cliente : pertenece a
+Pedido "0..*" --> "0..1" Usuario : atendido por
+ItemPedido "0..*" --> "1" Menu : producto
+
+' Frontend y API
+MenuControllerUI --> MenuView
+MenuControllerUI --> MenuServiceUI
+PromocionControllerUI --> PromocionView
+PromocionControllerUI --> PromocionesServiceUI
+MenuServiceUI ..> MenuController : GET /menu/:id, POST /menu/:id/clonar
+PromocionesServiceUI ..> PromocionController : GET /promociones/:id, POST /promociones/:id/clonar
+
+note bottom of Prototype
+La clase base prepara una copia profunda y elimina
+_id, id, __v, createdAt y updatedAt. Las subclases
+definen qué entidad se clona y aceptan cambios.
+end note
+
+note bottom of MenuControllerUI
+Al elegir Clonar, el frontend carga el original,
+limpia su identificador, propone "(copia)" y permite
+editar los cambios antes de enviar el POST.
+end note
+
+legend right
+|= Color |= Grupo |
+|<#D6EAF8>| Controladores API |
+|<#D5F5E3>| Servicios |
+|<#FFF2CC>| Patrones Builder y Prototype |
+|<#FCE4D6>| Repositorios |
+|<#EAEDED>| Modelos Mongoose |
+|<#E8DAEF>| Frontend |
+endlegend
+
+@enduml

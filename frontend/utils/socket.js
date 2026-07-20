@@ -1,7 +1,5 @@
-const socket = io(
+import API from "../services/api.js";
 
-    "http://localhost:3000"
-
-);
+const socket = io(new URL(API).origin);
 
 export default socket;

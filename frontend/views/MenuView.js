@@ -90,8 +90,8 @@ class MenuView {
         contenedor.innerHTML = "";
 
         const rol = Auth.rol();
-        const esLectura = (rol === "MESERO" || rol === "OPERADOR");
         const esAdmin = rol === "ADMIN";
+        const esLectura = !esAdmin;
 
         const btnNuevo = document.getElementById("btnNuevoProducto");
         if (btnNuevo) {

@@ -15,5 +15,7 @@ router.get("/:id", MenuController.obtener);
 
 router.post("/",authMiddleware, roleMiddleware("ADMIN"), MenuController.crear);
 router.post("/:id/clonar", roleMiddleware("ADMIN"), MenuController.clonar);
+router.put("/:id", roleMiddleware("ADMIN"), MenuController.actualizar);
+router.delete("/:id", roleMiddleware("ADMIN"), MenuController.eliminar);
 
 export default router;

@@ -164,6 +164,8 @@ PrototypeRegistry       ← Registro central
 | `POST` | `/api/v1/auth/login` | Público | Iniciar sesión |
 | `GET` | `/api/v1/menu` | Autenticado | Listar productos del menú |
 | `GET` | `/api/v1/menu/:id` | Autenticado | Obtener un producto del menú |
+| `PUT` | `/api/v1/menu/:id` | ADMIN | Editar un producto del menú |
+| `DELETE` | `/api/v1/menu/:id` | ADMIN | Eliminar un producto del menú |
 | `POST` | `/api/v1/menu/:id/clonar` | ADMIN | Clonar un producto; el cuerpo puede sobrescribir los campos de la copia |
 | `POST` | `/api/v1/pedidos` | MESERO, OPERADOR | Crear pedido |
 | `GET` | `/api/v1/pedidos` | ADMIN, MESERO, OPERADOR | Listar pedidos |
