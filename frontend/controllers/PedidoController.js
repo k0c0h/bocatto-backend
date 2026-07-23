@@ -10,7 +10,7 @@ import EventBus from "../utils/EventBus.js";
 import AppState from "../utils/AppState.js";
 import Auth from "../utils/Auth.js";
 
-import PedidoValidator from "../validators/PedidoValidator.js";
+import DirectorPedido from "../patterns/builder/DirectorPedido.js";
 
 class PedidoController {
 
@@ -370,32 +370,25 @@ class PedidoController {
         const direccionEntrega = document.getElementById("direccionEntrega").value.trim();
         const observaciones = document.getElementById("observacionesGenerales").value.trim();
 
-        const validar = PedidoValidator.validar(this.items, canal, telefonoEntrega);
-
-        if (!validar.ok) {
-            Toast.warning(validar.mensaje);
-            return;
-        }
-
         const mesa = AppState.obtenerMesa();
         const mesaId = mesa?.id || mesa;
 
-        if (canal !== "TELEFONO" && !mesaId) {
-            Toast.warning("Seleccione una mesa.");
+        // 🔨 Builder — Construcción y validación del pedido vía DirectorPedido
+        let pedido;
+        try {
+            pedido = DirectorPedido.construirPedido({
+                canal,
+                mesa: canal === "TELEFONO" ? null : mesaId,
+                items: this.items,
+                clienteNombre,
+                telefonoEntrega,
+                direccionEntrega,
+                observaciones
+            });
+        } catch (err) {
+            Toast.warning(err.message);
             return;
         }
-
-        const pedido = {
-            canal,
-            mesa: canal === "TELEFONO" ? null : mesaId,
-            items: this.items,
-            clienteNombre,
-            telefonoEntrega,
-            direccionEntrega,
-            observaciones,
-            total: this.calcularTotal(),
-            estado: "PENDIENTE"
-        };
 
         Loader.mostrar();
         try {

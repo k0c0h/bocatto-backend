@@ -11,12 +11,16 @@ export async function init() {
 
     if (mesa) {
 
-        await PedidoController.abrirMesa(
+        PedidoController.seleccionarMesa(
 
-            mesa
+            mesa.id,
+
+            mesa.numero,
+
+            false
 
         );
 
     }
 
-}
+}
